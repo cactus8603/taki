@@ -58,7 +58,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a><a href="#questions">Questions</a></nav>
+<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a></nav>
 <header class="early" id="top">
 <h1>TAKI</h1>
 <p class="full">Truncated Attribution across independent networK Instances</p>
@@ -119,7 +119,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 
 <section class="cause">
 <h2 id="cause">The test: share the early epochs, and the advantage reverses</h2>
-<p>If early randomness is the cause, then giving every run the same early training should remove TAKI's advantage. We tested this on CIFAR-10/ResNet-9. Compare runs that share <a class="go" href="#cause" data-hit="share-0">nothing</a> with runs that share <a class="go" href="#cause" data-hit="share-2">their first 15 epochs</a>.</p>
+<p>If early randomness is the cause, then giving every run the same early training should remove TAKI's advantage. We tested this on CIFAR-10/ResNet-9. Compare runs that share <a class="go" href="#cause" data-hit="share-0">nothing</a> with runs that share <a class="go" href="#cause" data-hit="share-1">their first 15 epochs</a>.</p>
 <div class="pick" id="share" role="group" aria-label="What the runs share"></div>
 <div class="two"><div id="ratio"></div><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="why"></p></div></div>
 <p class="note">Bars compare TAKI's score, before any threshold, with that of two whole runs; the line marks where both are equal. "TAKI's pick" is what the two pilot runs select, "Last 5 epochs" is fixed. When the pilots forecast no gain, TAKI goes back to whole runs; the bars show the pick before that step.</p>
@@ -129,20 +129,10 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <h2 id="results">At equal compute, TAKI leads in four of five settings</h2>
 <p>How well each method predicts new runs (LDS), TAKI against the strongest of eight baselines. On AG News the two do not differ significantly.</p>
 <div class="ov" id="ov"></div>
-<p style="margin-top:28px">Deletion agrees: on CIFAR-10, removing the images TAKI ranks most helpful or most harmful changes the test loss more than removing those of MAGIC or TRAK.</p>
-</section>
-
-<section>
-<h2 id="questions">Questions you may have</h2>
-<div class="qa">
-<details open><summary>How can an exact method be less accurate?</summary><p><b>It is exact only for the run it traces.</b> On CIFAR-10/ResNet-9 its raw LDS is .917 on that run's seed and .209 on new seeds. A new run takes a different path early in training, and the exact trace includes that part.</p></details>
-<details><summary>Would more full traces fix it?</summary><p><b>Only slowly.</b> Each run brings its own early epochs. In four of five settings, TAKI beats MAGIC even when MAGIC gets twice the budget. On AG News, MAGIC with twice the budget is higher.</p></details>
-<details><summary>When should I not use it?</summary><p><b>When runs share their early training or pretrained weights.</b> The pilots then forecast no gain, and TAKI keeps the whole run. With many test examples, consider TRAK: TAKI has to trace its runs again for each batch of them. TAKI can also overlook examples that matter only early in training.</p></details>
-</div>
 </section>
 
 <footer style="border-top:1px solid var(--line)">
-<p class="note">The paper has the other settings and baselines, more examples, the deletion test and the theory. Data: CIFAR-10 and CIFAR-100 (Krizhevsky, 2009), AG News (Zhang et al., 2015), TinyStories (Eldan and Li, 2023). The photos shown are from CIFAR-100.</p>
+<p class="note">Details are in the paper. Data: CIFAR-10 and CIFAR-100 (Krizhevsky, 2009), AG News (Zhang et al., 2015), TinyStories (Eldan and Li, 2023). The photos shown are from CIFAR-100.</p>
 </footer>
 
 <script>{
@@ -215,8 +205,7 @@ const ao=new ResizeObserver(arrow);ao.observe($('arrows'));
 
 const row=(n,v,max,c,txt,mark)=>`<div class="row ${c}"><span>${n}</span><div><i style="width:${Math.max(0,v)/max*100}%"></i>${mark?`<u style="left:${mark/max*100}%"></u>`:''}</div><span>${txt}</span></div>`;
 const R=[['Nothing',1.77,1.73,'The last epochs win','Every run draws its own start, batch order and augmentation. The early epochs then mislead the scores.'],
-['First 5 epochs',.93,.75,'The whole run wins','The early epochs now repeat in every new run, so dropping them loses information.'],
-['First 15 epochs',.93,.53,'The whole run wins','The more early training is shared, the more is lost by dropping it. A fixed 5 epochs now give about half the score of the whole run.']];
+['First 15 epochs',.93,.53,'The whole run wins','The early epochs now repeat in every new run, so dropping them loses information. A fixed 5 epochs now give about half the score of the whole run.']];
 group('share',R.map(r=>r[0]),i=>{const r=R[i];$('ratio').innerHTML=row("TAKI's pick",r[1],2,'p',r[1].toFixed(2)+'×',1)+row('Last 5 epochs',r[2],2,'f',r[2].toFixed(2)+'×',1);$('verdict').textContent=r[3];$('why').textContent=r[4]});
 
 const TV='t26053-brightened',Q=[
