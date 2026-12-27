@@ -59,7 +59,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 #lplay,#aplay,#play,#splay{min-width:86px}
 </style></head><body>
 
-<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a></nav>
+<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a><a href="#takeaway">Take away</a></nav>
 <header class="early" id="top">
 <h1>TAKI</h1>
 <p class="full">Truncated Attribution across independent networK Instances</p>
@@ -73,12 +73,12 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <div class="keys">
 <div><b>.374 vs .209</b><p>How well scores from the last 8 epochs, against the whole run, predict a new training run; 1 is perfect. A ResNet-9 network on CIFAR-10 images.</p></div>
 <div><b>4 of 5</b><p>settings, each a data set with a model, where TAKI leads the strongest of eight earlier methods at equal compute; it <a class="go" href="#results" data-to="results">matches it in the fifth</a></p></div>
-<div><b>2 runs</b><p>are enough in our tests to tell whether dropping early epochs pays, before any retraining</p></div>
+<div><b>2 runs</b><p>are enough in our tests to tell whether dropping early epochs pays: we compare where their scores agree, before any retraining</p></div>
 </div>
 </header>
 
 <section>
-<h2 id="seeds">The whole run explains itself better than the next run</h2>
+<h2 id="seeds">A full trace predicts its own run well, but the next run less well</h2>
 <p>Train the same model again with a new random seed and you get a different run. To check a method, we remove training examples, retrain, and see how well its scores predicted the change in loss.</p>
 <p>An exact trace of <a class="go" href="#seeds" data-lam="5">a whole run</a> predicts that run well, but a new run less well than <a class="go" href="#seeds" data-lam="0">its last epochs</a> do.</p>
 <div class="two">
@@ -98,7 +98,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 
 <section class="cause">
 <h2 id="agreement">Why: two runs agree far less on early epochs than on late ones</h2>
-<p>Think of each run's scores as an arrow that points to the training examples it finds important. What the early epochs say belongs mostly to one run, so a new run does not repeat it. <a class="go" href="#agreement" data-arrow="1">Trace two runs further and further back</a>, and their scores drift apart.</p>
+<p>Think of each run's scores as an arrow that points to the training examples it finds important. What the early epochs say belongs mostly to one run, so a new run does not repeat it. <a class="go" href="#agreement" data-arrow="1">Start at the end of training and trace two runs further and further back</a>: their scores drift apart.</p>
 <div class="two">
 <svg id="arrows" role="img" aria-label="Two arrows, one for each run's score. The wider the angle, the less the runs agree."></svg>
 <div><p class="verdict" id="av" aria-live="polite"></p><div class="share" id="ash" aria-hidden="true"><i></i></div><div class="ends" style="margin-bottom:22px"><span id="as1"></span><span id="as2"></span></div>
@@ -124,13 +124,18 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <p>If early randomness is the cause, then giving every run the same early training should remove TAKI's advantage. We tested this on CIFAR-10/ResNet-9. Compare runs that share <a class="go" href="#cause" data-hit="share-0">nothing</a> with runs that share <a class="go" href="#cause" data-hit="share-1">their first 15 epochs</a>.</p>
 <div class="pick" id="share" role="group" aria-label="What the runs share"></div>
 <div class="two"><div id="ratio"></div><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="why"></p></div></div>
-<p class="note">Bars compare TAKI's score, before any threshold, with that of two whole runs; the line marks where both are equal. "TAKI's pick" is what the two pilot runs select, "Last 5 epochs" is fixed. When the pilots forecast no gain, TAKI goes back to whole runs; the bars show the pick before that step.</p>
+<p class="note">Bars compare how well TAKI's scores and those of two whole runs predict new runs (raw LDS); the line marks where both are equal. "TAKI's pick" is what the two pilot runs select, "Last 5 epochs" is fixed. When the pilots forecast no gain, TAKI goes back to whole runs; the bars show the pick before that step.</p>
 </section>
 
 <section>
 <h2 id="results">At equal compute, TAKI leads in four of five settings</h2>
 <p>How well each method predicts new runs (LDS), TAKI against the strongest of eight baselines. On AG News the two do not differ significantly.</p>
 <div class="ov" id="ov"></div>
+</section>
+
+<section class="late">
+<h2 id="takeaway">What to take away</h2>
+<div class="steps"><div><h3>Exact for one run is not the same as right for the next</h3><p>An exact account of one training run also records its accidents. If you will train again, ask what will happen again.</p></div><div><h3>Trust what runs agree on</h3><p>Two runs are enough to see where they agree, before any retraining. In our five settings, the epochs they agree on more also predict new runs better.</p></div><div><h3>Trace less, repeat more</h3><p>In our five settings, all trained from scratch, short traces of the last epochs beat two complete ones at the same cost. When runs share their early training, keep the whole run.</p></div></div>
 </section>
 
 <footer style="border-top:1px solid var(--line)">
