@@ -15,7 +15,7 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6v
 p{max-width:66ch;margin:.8em 0}section>p,header>p{margin-inline:auto}section>p,header>p{width:100%;max-width:1160px;padding-right:max(0px,calc(100% - 66ch))}
 nav{scrollbar-width:none;display:flex;gap:4px 22px;align-items:center;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);white-space:nowrap}nav b{flex:none;font-size:20px;font-weight:800;margin-right:8px}nav a{color:inherit;text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{text-decoration:underline}.scroll{overflow-x:auto}.scroll a{flex:none}@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
 .early{background:var(--earlybg)}.late{background:var(--latebg)}
-.by{color:var(--soft);margin-bottom:0}
+.by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
@@ -60,7 +60,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <li>The early epochs seem to carry randomness that new runs do not repeat: when runs <button type="button" class="go" data-to="cause" data-hit="share-3">share their early epochs</button>, the advantage reverses.</li>
 <li>TAKI traces only the last epochs of several runs. At equal compute it leads the strongest of eight baselines in four of five settings and <button type="button" class="go" data-to="results" data-hit="res-4">matches it in the fifth</button>.</li>
 </ul>
-<p class="by">Shao-Kai Liu, Yuan-Kang Lee, Chih-Chung Hsu</p>
+<p class="by"><b><span>Shao-Kai Liu<sup>1</sup>,</span> <span>Yuan-Kang Lee<sup>2</sup>,</span> <span>Chih-Chung Hsu<sup>1</sup></span></b><br><span><sup>1</sup>National Yang Ming Chiao Tung University,</span> <span><sup>2</sup>MediaTek Inc.</span></p>
 <div class="pick" id="set" role="group" aria-label="Setting"></div>
 <div class="two">
 <div><svg id="chart" role="img" aria-label="Accuracy on the traced seed and on new seeds as early epochs are added back"></svg></div>
