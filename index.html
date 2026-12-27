@@ -17,7 +17,7 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6v
 p{max-width:66ch;margin:.8em 0}section>p,header>p{margin-inline:auto}section>p,header>p{width:100%;max-width:1160px;padding-right:max(0px,calc(100% - 66ch))}
 nav{scrollbar-width:none;display:flex;gap:4px 22px;align-items:center;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);white-space:nowrap}nav b{flex:none;font-size:20px;font-weight:800;margin-right:8px}nav a{color:inherit;text-decoration:none;font-size:15px;padding:12px 0}.scroll{overflow-x:auto}.scroll a{flex:none}nav{position:sticky;top:0;z-index:5}nav a{opacity:.72;border-bottom:3px solid transparent;border-top:3px solid transparent}nav a:hover,nav a[aria-current]{opacity:1}nav a[aria-current]{border-bottom-color:currentColor;font-weight:600}nav a.home{font-size:20px;font-weight:800;margin-right:8px;padding:8px 0;opacity:1}nav a:focus-visible{outline-color:var(--bg);outline-offset:-3px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .early{background:var(--earlybg)}.late{background:var(--latebg)}.cause{background:var(--causebg)}
-.by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}h1{font-size:clamp(52px,8vw,88px);line-height:1}header .full{font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.25;margin-top:.35em}header .claim{font-size:clamp(18px,1.9vw,21px);line-height:1.4;margin-top:1.5em}
+.by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}h1{font-size:clamp(52px,8vw,88px);line-height:1}header .full{font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.25;margin-top:.35em}header .claim{font-size:clamp(21px,2.4vw,27px);line-height:1.3;margin-top:1.3em;font-weight:600;text-wrap:balance}header .what{margin-top:.6em}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
@@ -29,6 +29,10 @@ label{display:block;font-weight:600;margin-top:22px}input[type=range]{width:100%
 input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}input::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;border:4px solid var(--ink);background:var(--card)}input::-moz-range-thumb{box-sizing:border-box;width:32px;height:32px;border-radius:50%;border:4px solid var(--ink);background:var(--card)}
 svg{display:block;width:100%;height:320px;overflow:visible;font:14px "Libre Franklin",Helvetica,Arial,sans-serif}svg text{fill:var(--ink)}
+.story{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:20px;align-items:start}#say{margin:0 0 14px;font-size:18px;line-height:1.4;min-height:2.8em;max-width:62ch}
+#srows .r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:14px}#srows h3{margin-top:6px}#srows .imgs{margin:0;max-width:640px}#srows figure{transition:opacity .5s;transition-delay:calc(var(--n)*.12s)}#srows .slot{background:var(--line);border-radius:3px}#srows .no figure img,#srows .no figcaption{opacity:0}#srows img,#srows figcaption{transition:opacity .5s;transition-delay:calc(var(--n)*.13s)}#srows .no.tv img,#srows .no .tv img{outline-color:transparent}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,3.5vw,48px);margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.keys b{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;color:var(--late);font-variant-numeric:tabular-nums}.keys p{margin:.35em 0 0;font-size:15.5px;line-height:1.45}
+.ov{margin-top:24px;display:grid;gap:16px}.ov>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 18px;align-items:center}.ov .b{display:flex;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.ov i{height:17px;background:var(--bar);border-radius:0 3px 3px 0;flex:none}.ov .t{font-weight:800}.ov .t i{background:var(--late)}
 .tldr{list-style:none;padding:22px 0 0;margin-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(20px,3.5vw,48px);font-size:16px}
 .go{min-height:0;padding:0;border:0;border-radius:2px;font:inherit;font-weight:600;color:inherit;text-align:left;display:inline;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:4px}.go:hover{background:var(--ink);color:var(--bg)}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,5vw,72px);margin-top:28px}.qa p{margin:.45em 0 0}
@@ -41,23 +45,37 @@ svg{display:block;width:100%;height:320px;overflow:visible;font:14px "Libre Fran
 .stage span{transition:opacity .4s;line-height:1.2}.stage .off{opacity:0}.stage .lab{padding-bottom:6px}.stage .sum{position:relative;height:42px;margin-top:14px}.stage .sum i{position:absolute;inset:0;height:42px}.stage .sum i.up{transform:translateY(calc(var(--k)*-40px - 20px));opacity:0}
 #acts{list-style:none;margin:0 0 16px;padding:0}#acts button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:10px 14px;font-weight:400;font-size:16px;line-height:1.45;color:var(--soft)}#acts b{display:block;font-size:18px;font-weight:800}#acts button[aria-current=step]{background:var(--tint);color:var(--ink)}.ctl{display:flex;gap:8px;margin-top:20px}#play,#aplay{min-width:104px}#aplay{margin-top:14px}.read{font-weight:600;margin-top:14px}
 .heat{display:grid;grid-template-columns:minmax(84px,190px) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:24px;font-size:15px}.heat .strip{gap:2px;touch-action:pan-y}.heat .strip i.on{outline:3px solid var(--ink);outline-offset:-1px}.heat .strip i{height:40px;background:color-mix(in srgb,var(--dark) calc(var(--v)*1%),var(--grid) calc(100% - var(--v)*1%))}
-.row{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}.row div{height:24px;position:relative}.row div i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 3px 3px 0;transition:width .3s}.row.t{font-weight:800}.row.t div i{background:var(--late)}.row.p div i{background:var(--dark)}.row.f div i{background:var(--pale)}.row div u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+#up,#down{margin-top:12px}.row{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}.row div{height:24px;position:relative}.row div i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 3px 3px 0;transition:width .3s}.row.t{font-weight:800}.row.t div i{background:var(--late)}.row.p div i{background:var(--dark)}.row.f div i{background:var(--pale)}.row div u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
 .verdict{font-size:24px;font-weight:800;line-height:1.2}
 .case{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:24px;align-items:start}
 img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:3px}
 figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 .imgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);max-width:820px;margin:8px 0 22px}.tv img{outline:4px solid var(--early);outline-offset:1px}.tv figcaption{font-weight:800;color:var(--early)}
 .note{font-size:14.5px;color:var(--soft)}
-@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.heat{grid-template-columns:104px minmax(0,1fr)}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa,.tldr{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
+@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.heat{grid-template-columns:104px minmax(0,1fr)}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa,.tldr,.keys{grid-template-columns:minmax(0,1fr)}.keys>div{display:grid;grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:96px minmax(0,1fr);gap:12px 16px}.story>div{display:contents}#srows{grid-column:1/-1}#say{min-height:0;margin:0;font-size:16px}#srows .r{grid-template-columns:minmax(0,1fr);gap:4px}.steps3{grid-template-columns:repeat(4,minmax(0,1fr))!important}.ov>div{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#method">Method</a><a href="#agreement">Agreement</a><a href="#cause">Cause</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#deletion">Deletion</a><a href="#questions">Questions</a><a href="#use">When to use it</a></nav>
+<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Seeds</a><a href="#method">Method</a><a href="#agreement">Agreement</a><a href="#cause">Cause</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#deletion">Deletion</a><a href="#questions">Questions</a><a href="#use">When to use it</a></nav>
 <header class="early" id="top">
 <h1>TAKI</h1>
 <p class="full">Truncated Attribution across independent networK Instances</p>
 <p class="by"><b><span>Shao-Kai Liu<sup>1</sup>,</span> <span>Yuan-Kang Lee<sup>2</sup>,</span> <span>Chih-Chung Hsu<sup>1</sup></span></b><br><span><sup>1</sup>National Yang Ming Chiao Tung University,</span> <span><sup>2</sup>MediaTek Inc.</span></p>
 <p class="claim">The last epochs of a training run predict the next run better than the whole trace.</p>
+<p class="what">Data attribution asks which training images helped or hurt a prediction. Take this rose.</p>
+<div class="pick steps3" id="tell" role="group" aria-label="Story steps"></div>
+<div class="story"><figure id="sq"></figure>
+<div><p id="say" aria-live="polite"></p><div id="srows"></div></div></div>
+<p class="note">CIFAR-100, the five training images ranked most harmful for this rose. The television is shown brightened.</p>
+<div class="keys">
+<div><b>.374 vs .209</b><p>Score on new seeds: last 8 epochs against the whole run, one run on CIFAR-10/ResNet-9</p></div>
+<div><b>4 of 5</b><p>settings where TAKI leads the strongest of eight baselines at equal compute; it <button type="button" class="go" data-to="results" data-hit="res-4">matches it in the fifth</button></p></div>
+<div><b>2 runs</b><p>are enough in our tests to tell whether dropping early epochs pays, before any retraining</p></div>
+</div>
+</header>
+
+<section>
+<h2 id="seeds">Early epochs help on the same seed and hurt on new ones</h2>
 <div class="pick" id="set" role="group" aria-label="Setting"></div>
 <div class="two">
 <div><svg id="chart" role="img" aria-label="Accuracy on the traced seed and on new seeds as early epochs are added back"></svg></div>
@@ -69,13 +87,13 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <input type="range" id="lam" min="0" max="5" step="1" value="0">
 <div class="ends"><span>last epochs only</span><span>whole run</span></div>
 </div></div>
-<p class="note">Data attribution asks which training examples changed a prediction. Scores are raw LDS: the rank correlation between predicted and measured loss changes when training examples are removed and the model is retrained. One traced run. The slider stops at the six measured weights.</p>
+<p class="note">Scores are raw LDS: the rank correlation between predicted and measured loss changes when training examples are removed and the model is retrained. One traced run. The slider stops at the six measured weights.</p>
 <ul class="tldr">
 <li>An exact trace of <button type="button" class="go" data-lam="5">a whole run</button> predicts that run well, but a new run less well than <button type="button" class="go" data-lam="0">its last epochs</button> do.</li>
 <li>The early epochs seem to carry randomness that new runs do not repeat: when runs <button type="button" class="go" data-to="cause" data-hit="share-3">share their early epochs</button>, the advantage reverses.</li>
-<li>TAKI traces only the last epochs of several runs. At equal compute it leads the strongest of eight baselines in four of five settings and <button type="button" class="go" data-to="results" data-hit="res-4">matches it in the fifth</button>.</li>
+<li>TAKI therefore traces <button type="button" class="go" data-to="method">only the last epochs of several runs</button> and averages their scores.</li>
 </ul>
-</header>
+</section>
 
 <section class="late">
 <h2 id="method">TAKI spends the budget on more runs, not longer traces</h2>
@@ -117,11 +135,14 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <div class="pick" id="q" role="group" aria-label="Test image"></div>
 <div class="pick" id="kind" role="group" aria-label="List"></div>
 <div class="case"><figure id="query"></figure><div id="lists"></div></div>
-<p class="note">CIFAR-100. The television is shown brightened. These three are the only ones of 50 test images whose five most harmful images under MAGIC include it.</p>
+<p class="note">Swipe the photos on a phone for the next test image. The television is shown brightened. These three are the only ones of 50 test images whose five most harmful images under MAGIC include it.</p>
 </section>
 
 <section>
 <h2 id="results">At equal compute, TAKI leads in four of five settings</h2>
+<p>LDS on new seeds, TAKI against the strongest baseline in each setting. On AG News the two do not differ significantly.</p>
+<div class="ov" id="ov"></div>
+<h3 style="margin-top:40px">All nine methods in one setting</h3>
 <div class="pick" id="res" role="group" aria-label="Setting"></div>
 <div class="two" style="align-items:start"><div id="bars"></div><div><p class="verdict" id="rv" aria-live="polite"></p><p id="rn"></p><p class="note">LDS on new seeds, higher is better. Budget: two full-depth runs for 50 test examples. TAKI, MAGIC and TRAK use a soft threshold; the other methods have none.</p></div></div>
 </section>
@@ -137,18 +158,19 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <section>
 <h2 id="questions">Questions you may have</h2>
 <div class="qa">
-<div><h3>How can an exact method be less accurate?</h3><p>It is exact for the run it traces. On CIFAR-10/ResNet-9 its raw LDS is .917 on that run's seed and .209 on new seeds. A new run takes a different path early in training, and the exact trace includes that part.</p></div>
-<div><h3>Would more full traces fix it?</h3><p>They help slowly, because each brings its own early epochs. In four of five settings, TAKI beats MAGIC even when MAGIC gets twice the budget, .531 against .461 on CIFAR-10/ResNet-9. On AG News, MAGIC with twice the budget is higher.</p></div>
-<div><h3>How do you know the early epochs are the cause?</h3><p>We changed only what the runs share. With separate early training, truncation wins. With the first 5 or 15 epochs shared, <button type="button" class="go" data-to="cause" data-hit="share-2">the whole trace wins</button>. This test is on CIFAR-10/ResNet-9.</p></div>
-<div><h3>Does the lead come from the soft threshold?</h3><p>No. Without it, TAKI still leads MAGIC in every setting and TRAK in all but AG News, where TRAK is slightly ahead. The other six baselines have no threshold and stay at least .088 below TAKI in raw LDS.</p></div>
-<div><h3>Do the pilot runs cost extra?</h3><p>They are part of the budget, and both are reused in the final average. Where truncation did not pay at a budget of two full runs, TAKI kept the whole trace for up to about 6% extra.</p></div>
-<div><h3>What does TAKI give up?</h3><p>Early information. It can overlook examples that matter only early in training, and with enough runs the whole trace may overtake it.</p></div>
+<div><h3>How can an exact method be less accurate?</h3><p><b>It is exact only for the run it traces.</b> On CIFAR-10/ResNet-9 its raw LDS is .917 on that run's seed and .209 on new seeds. A new run takes a different path early in training, and the exact trace includes that part.</p></div>
+<div><h3>Would more full traces fix it?</h3><p><b>Only slowly.</b> Each run brings its own early epochs. In four of five settings, TAKI beats MAGIC even when MAGIC gets twice the budget, .531 against .461 on CIFAR-10/ResNet-9. On AG News, MAGIC with twice the budget is higher.</p></div>
+<div><h3>How do you know the early epochs are the cause?</h3><p><b>We changed only what the runs share, and the result flipped.</b> With separate early training, truncation wins. With the first 5 or 15 epochs shared, <button type="button" class="go" data-to="cause" data-hit="share-2">the whole trace wins</button>. This test is on CIFAR-10/ResNet-9.</p></div>
+<div><h3>Does the lead come from the soft threshold?</h3><p><b>No.</b> Without it, TAKI still leads MAGIC in every setting and TRAK in all but AG News, where TRAK is slightly ahead. The other six baselines have no threshold and stay at least .088 below TAKI in raw LDS.</p></div>
+<div><h3>Do the pilot runs cost extra?</h3><p><b>No, they are part of the budget,</b> and both are reused in the final average. Where truncation did not pay at a budget of two full runs, TAKI kept the whole trace for up to about 6% extra.</p></div>
+<div><h3>What does TAKI give up?</h3><p><b>Early information.</b> It can overlook examples that matter only early in training, and with enough runs the whole trace may overtake it.</p></div>
 </div>
 </section>
 
 <footer class="cause">
 <h2 id="use">When to use it</h2>
 <div class="steps"><div><h3>Truncate</h3><p>When models train from scratch with new seeds and runs disagree on their early epochs. Two pilot runs show this before any retraining.</p></div><div><h3>Keep the whole trace</h3><p>When runs share their early epochs or pretrained weights. For fine-tuned GPT-2, the pilots forecast no gain and TAKI keeps every epoch.</p></div><div><h3>Consider TRAK</h3><p>When there are many test examples. TAKI repeats its reverse passes for each batch of them, while TRAK reuses stored gradients.</p></div></div>
+<p class="note" style="margin-top:36px">Data: CIFAR-10 and CIFAR-100 (Krizhevsky, 2009), AG News (Zhang et al., 2015), TinyStories (Eldan and Li, 2023). The photos shown are from CIFAR-100.</p>
 </footer>
 
 <script>{
@@ -163,12 +185,12 @@ const group=(id,names,on)=>{const g=$(id);g.innerHTML=names.map((n,i)=>`<button 
  [...g.children].forEach((b,i)=>b.addEventListener('click',()=>{[...g.children].forEach(c=>c.setAttribute('aria-pressed',c===b));on(i)}));on(0)};
 let si=0;
 const draw=()=>{const s=S[si],k=+$('lam').value,W=$('chart').clientWidth,H=$('chart').clientHeight,l=34,r=12,t=14,b=44,x=v=>l+v*(W-l-r),y=v=>H-b-v*(H-b-t);
- const line=(a,c,name,up)=>a?`<polyline points="${a.map((v,i)=>x(L[i])+','+y(v)).join(' ')}" fill="none" stroke="var(--${c})" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${x(L[k])}" cy="${y(a[k])}" r="8" fill="var(--${c})" stroke="var(--earlybg)" stroke-width="2"/><text x="${x(.62)}" y="${y(a[3])+(up?(name==='same seed'?30:-16):26)}" text-anchor="middle" style="fill:var(--${c});font-weight:800;font-size:16px">${name}</text>`:'';
+ const line=(a,c,name,up)=>a?`<polyline points="${a.map((v,i)=>x(L[i])+','+y(v)).join(' ')}" fill="none" stroke="var(--${c})" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${x(L[k])}" cy="${y(a[k])}" r="8" fill="var(--${c})" stroke="var(--bg)" stroke-width="2"/><text x="${x(.62)}" y="${y(a[3])+(up?(name==='same seed'?30:-16):26)}" text-anchor="middle" style="fill:var(--${c});font-weight:800;font-size:16px">${name}</text>`:'';
  $('chart').innerHTML=[0,.5,1].map(v=>`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-opacity="${v?.2:.8}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end">${v===.5?'.5':v}</text>`).join('')
  +[0,.5,1].map(v=>`<text x="${x(v)}" y="${H-b+20}" text-anchor="${v===1?'end':v?'middle':'start'}">${v===.5?'.5':v}</text>`).join('')
  +`<text x="${x(.5)}" y="${H-4}" text-anchor="middle">weight on the early epochs</text><line x1="${x(L[k])}" x2="${x(L[k])}" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-dasharray="3 4" stroke-opacity=".5"/>`
  +line(s.o,'own','same seed',1)+line(s.w,'new','new seeds',si!==1);
- $('epochs').innerHTML=Array.from({length:20},(_,i)=>i<20-s.d?`<i class="e" style="opacity:${.12+.88*L[k]}"></i>`:'<i></i>').join('');
+ $('epochs').innerHTML=Array.from({length:20},(_,i)=>i<20-s.d?`<i style="background:color-mix(in srgb,var(--early) ${L[k]*100}%,var(--skip))"></i>`:'<i></i>').join('');
  $('el').textContent=`first ${20-s.d} epochs, weight ${L[k]}`;$('ll').textContent=`last ${s.d}`;
  $('lam').setAttribute('aria-valuetext','weight '+L[k]);
  $('ownbox').hidden=!s.o;$('ownbox').style.display=s.o?'':'none';if(s.o)$('ownv').textContent=f(s.o[k]);$('newv').textContent=f(s.w[k])};
@@ -217,7 +239,7 @@ const arrow=()=>{const[,pick,v]=RD[ai],d=+$('dep').value,c=v[d-1],W=$('arrows').
  $('arrows').innerHTML=`<path d="M${x0} ${y0-R} A${R} ${R} 0 0 1 ${x0+R} ${y0}" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y0}" stroke="var(--ink)" stroke-dasharray="4 4" stroke-opacity=".6"/>`
  +ln(x0+R,y0,'var(--bar)')+`<line x1="${x0}" x2="${x}" y1="${y0}" y2="${y0}" stroke="var(--ink)" stroke-width="13"/>`+ln(x,y,'var(--ink)')
  +`<text x="${x0+R+8}" y="${y0+5}" style="font-weight:800">run 1</text><text x="${x+12}" y="${y+2}" style="font-weight:800">run 2</text><text x="${x0}" y="${y0+27}">shared direction: ${f(c)}</text><text x="${x+10}" y="${y0-22}">${Math.round(t*180/Math.PI)}°</text>`;
- $('aep').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<20-pick?'e':''}" style="opacity:${i>=20-d?1:.13}"></i>`).join('');
+ $('aep').innerHTML=Array.from({length:20},(_,i)=>`<i style="background:var(--${i<20-d?'skip':i<20-pick?'early':'late'})"></i>`).join('');
  $('ael').textContent=d===20?'all 20 epochs traced':`last ${d} epoch${d>1?'s':''} traced`;$('all').textContent=`pilots pick ${pick}`;$('dep').setAttribute('aria-valuetext',`last ${d} epochs, agreement ${f(c)}`);
  $('av').textContent=d===pick?`At the last ${pick} epochs, the runs agree at ${f(c)}`:d===20?`Traced to the start, agreement falls to ${f(c)}`:d>pick?(c<v[pick-1]?'Further back, the scores drift apart':'One epoch further, agreement is about the same'):'A shorter trace than the pilots pick'};
 const ahalt=()=>{clearInterval(at);at=0;$('aplay').textContent='Play'};
@@ -249,8 +271,21 @@ let qi=0,ki=0;const cases=()=>{const q=Q[qi];$('query').innerHTML=`<img src="${I
  $('lists').innerHTML=['MAGIC','TAKI'].map((m,j)=>`<h3>${m}</h3><div class="imgs">${(ki?q.h:q.b)[j].map(e=>{const[a,c]=ki?[e,'']:e;return`<figure class="${a===TV?'tv':''}"><img src="${IMG[a]}" alt="${c||'Training image'}">${c?`<figcaption>${c}</figcaption>`:''}</figure>`}).join('')}</div>`).join('')};
 group('q',Q.map(q=>q.n[0].toUpperCase()+q.n.slice(1)),i=>{qi=i;cases()});group('kind',['Most harmful','Most helpful'],i=>{ki=i;cases()});
 
+const swipe=(el,go)=>{let x=null,y=0;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{if(x===null)return;const u=e.changedTouches[0].clientX-x,v=e.changedTouches[0].clientY-y;x=null;if(Math.abs(u)>45&&Math.abs(u)>1.5*Math.abs(v))go(u<0?1:-1)},{passive:true})};
+swipe(document.querySelector('.case'),k=>$('q-'+(qi+k+3)%3).click());
+const SAY=['Which training images would hurt this prediction the most, if we trained again?','MAGIC traces two whole runs, exactly. Of 50,000 training images, it blames a television most.','TAKI traces only the last epochs of seven runs. The television is gone; most of what remains looks like the rose.'];
+$('sq').innerHTML=`<img src="${IMG.q4009}" alt="Test image of a rose"><figcaption>test image</figcaption>`;
+$('srows').innerHTML=['MAGIC','TAKI'].map((m,j)=>`<div class="r" id="sr${j}"><h3>${m}</h3><div class="imgs">${Q[0].b[j].map(([a,c],n)=>`<figure style="--n:${n}" class="${a===TV?'tv':''}"><div class="slot"><img src="${IMG[a]}" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></div>`).join('');
+let st=0;const tell=k=>{$('say').textContent=SAY[k];for(const j of[0,1])$('sr'+j).classList.toggle('no',k<=j)};
+group('tell',['Question','MAGIC','TAKI'],k=>tell(k));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,mark=k=>{[...$('tell').children].forEach((b,i)=>i<3&&b.setAttribute('aria-pressed',i===k));tell(k)};
+const tstop=()=>{clearTimeout(st);st=0;$('tplay').textContent='Play'},tgo=k=>{mark(k);if(k===2)return tstop();st=setTimeout(()=>tgo(k+1),[2200,3600][k])};
+$('tell').insertAdjacentHTML('beforeend','<button type="button" id="tplay">Play</button>');
+$('tell').addEventListener('click',e=>{if(e.target.id!=='tplay')return tstop();if(st)return tstop();$('tplay').textContent='Pause';tgo(0)});
+mark(2);if(!still){const so=new IntersectionObserver(v=>{if(v[0].isIntersecting){so.disconnect();if(!st){$('tplay').textContent='Pause';tgo(0)}}},{threshold:.5});so.observe($('srows'))}
 const M=['TAKI','MAGIC','TRAK','ASTRA-IF','LoGra','EK-FAC','SOURCE','TracInCP','RepSim'],T=[
 ['CIFAR-10 / ResNet-9',[.531,.379,.345,.295,.267,.226,.138,.022,.012]],['CIFAR-10 / ResNet-18',[.195,.029,.126,.104,.111,.097,.080,.040,-.003]],['CIFAR-100 / ResNet-9',[.666,.589,.489,.499,.375,.459,.263,.044,.032]],['TinyStories',[.525,.275,.247,.167,.185,.257,.241,.073,.050]],['AG News',[.657,.629,.655,.279,.325,.167,.169,.024,.020]]];
+$('ov').innerHTML=T.map(([n,v])=>{const k=v.indexOf(Math.max(...v.slice(1)));return`<div><b>${n}</b><div><div class="b t"><i style="width:${v[0]/.7*72}%"></i>TAKI ${f(v[0])}</div><div class="b"><i style="width:${v[k]/.7*72}%"></i>${M[k]} ${f(v[k])}</div></div></div>`}).join('');
 group('res',T.map(t=>t[0]),i=>{const v=T[i][1],o=M.map((m,j)=>[m,v[j]]).sort((a,b)=>b[1]-a[1]),b=o.find(e=>e[0]!=='TAKI');$('bars').innerHTML=o.map(e=>row(e[0],e[1],.7,e[0]==='TAKI'?'t':'',f(e[1]))).join('');
  $('rv').textContent=i===4?'TAKI matches TRAK':`TAKI leads ${b[0]}, the strongest baseline`;$('rn').textContent=i===4?'Runs agree more on AG News, so there is less to gain from dropping early epochs.':`${f(v[0])} against ${f(b[1])}. The lead is significant: its 95% bootstrap interval over test examples excludes zero.`});
 
