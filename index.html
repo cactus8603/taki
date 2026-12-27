@@ -17,7 +17,7 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6v
 p{max-width:66ch;margin:.8em 0}section>p,header>p{margin-inline:auto}section>p,header>p{width:100%;max-width:1160px;padding-right:max(0px,calc(100% - 66ch))}
 nav{scrollbar-width:none;display:flex;gap:4px 22px;align-items:center;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);white-space:nowrap}nav b{flex:none;font-size:20px;font-weight:800;margin-right:8px}nav a{color:inherit;text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{text-decoration:underline}.scroll{overflow-x:auto}.scroll a{flex:none}@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
 .early{background:var(--earlybg)}.late{background:var(--latebg)}.cause{background:var(--causebg)}
-.by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}
+.by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}h1{font-size:clamp(52px,8vw,88px);line-height:1}header .full{font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.25;margin-top:.35em}header .claim{font-size:clamp(18px,1.9vw,21px);line-height:1.4;margin-top:1.5em}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 button{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
@@ -29,7 +29,7 @@ label{display:block;font-weight:600;margin-top:22px}input[type=range]{width:100%
 input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink)}input::-moz-range-track{height:8px;border-radius:4px;background:var(--ink)}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;border:4px solid var(--ink);background:var(--card)}input::-moz-range-thumb{box-sizing:border-box;width:32px;height:32px;border-radius:50%;border:4px solid var(--ink);background:var(--card)}
 svg{display:block;width:100%;height:320px;overflow:visible;font:14px "Libre Franklin",Helvetica,Arial,sans-serif}svg text{fill:var(--ink)}
-.tldr{max-width:70ch;margin:10px auto;padding-left:1.2em;width:100%;max-width:1160px;padding-right:max(0px,calc(100% - 72ch))}.tldr li{margin:7px 0}
+.tldr{list-style:none;padding:22px 0 0;margin-top:30px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(20px,3.5vw,48px);font-size:16px}
 .go{min-height:0;padding:0;border:0;border-radius:2px;font:inherit;font-weight:600;color:inherit;text-align:left;display:inline;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:4px}.go:hover{background:var(--ink);color:var(--bg)}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,5vw,72px);margin-top:28px}.qa p{margin:.45em 0 0}
 .big{display:flex;gap:36px;margin:0 0 20px}.big b{display:block;font-size:44px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}.big span{font-size:15px}
@@ -48,21 +48,16 @@ img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-rad
 figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 .imgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);max-width:820px;margin:8px 0 22px}.tv img{outline:4px solid var(--early);outline-offset:1px}.tv figcaption{font-weight:800;color:var(--early)}
 .note{font-size:14.5px;color:var(--soft)}
-@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.heat{grid-template-columns:104px minmax(0,1fr)}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
+@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.heat{grid-template-columns:104px minmax(0,1fr)}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa,.tldr{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
 <nav class="scroll" aria-label="Sections"><b>TAKI</b><a href="#method">Method</a><a href="#agreement">Agreement</a><a href="#cause">Cause</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#deletion">Deletion</a><a href="#questions">Questions</a><a href="#use">When to use it</a></nav>
 <header class="early">
-<h1>The last epochs of a training run predict the next run better than the whole trace</h1>
-<p><b>TAKI: Truncated Attribution across independent networK Instances</b></p>
-<p>Data attribution asks which training examples changed a prediction. In short:</p>
-<ul class="tldr">
-<li>An exact trace of <button type="button" class="go" data-lam="5">a whole run</button> predicts that run well, but a new run less well than <button type="button" class="go" data-lam="0">its last epochs</button> do.</li>
-<li>The early epochs seem to carry randomness that new runs do not repeat: when runs <button type="button" class="go" data-to="cause" data-hit="share-3">share their early epochs</button>, the advantage reverses.</li>
-<li>TAKI traces only the last epochs of several runs. At equal compute it leads the strongest of eight baselines in four of five settings and <button type="button" class="go" data-to="results" data-hit="res-4">matches it in the fifth</button>.</li>
-</ul>
+<h1>TAKI</h1>
+<p class="full">Truncated Attribution across independent networK Instances</p>
 <p class="by"><b><span>Shao-Kai Liu<sup>1</sup>,</span> <span>Yuan-Kang Lee<sup>2</sup>,</span> <span>Chih-Chung Hsu<sup>1</sup></span></b><br><span><sup>1</sup>National Yang Ming Chiao Tung University,</span> <span><sup>2</sup>MediaTek Inc.</span></p>
+<p class="claim">The last epochs of a training run predict the next run better than the whole trace.</p>
 <div class="pick" id="set" role="group" aria-label="Setting"></div>
 <div class="two">
 <div><svg id="chart" role="img" aria-label="Accuracy on the traced seed and on new seeds as early epochs are added back"></svg></div>
@@ -74,7 +69,12 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <input type="range" id="lam" min="0" max="5" step="1" value="0">
 <div class="ends"><span>last epochs only</span><span>whole run</span></div>
 </div></div>
-<p class="note">Scores are raw LDS: the rank correlation between predicted and measured loss changes when training examples are removed and the model is retrained. One traced run. The slider stops at the six measured weights.</p>
+<p class="note">Data attribution asks which training examples changed a prediction. Scores are raw LDS: the rank correlation between predicted and measured loss changes when training examples are removed and the model is retrained. One traced run. The slider stops at the six measured weights.</p>
+<ul class="tldr">
+<li>An exact trace of <button type="button" class="go" data-lam="5">a whole run</button> predicts that run well, but a new run less well than <button type="button" class="go" data-lam="0">its last epochs</button> do.</li>
+<li>The early epochs seem to carry randomness that new runs do not repeat: when runs <button type="button" class="go" data-to="cause" data-hit="share-3">share their early epochs</button>, the advantage reverses.</li>
+<li>TAKI traces only the last epochs of several runs. At equal compute it leads the strongest of eight baselines in four of five settings and <button type="button" class="go" data-to="results" data-hit="res-4">matches it in the fifth</button>.</li>
+</ul>
 </header>
 
 <section class="late">
