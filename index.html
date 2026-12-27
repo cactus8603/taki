@@ -15,7 +15,7 @@ section,header,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 section>*,header>*,footer>*{max-width:1160px;margin-inline:auto}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,38px);font-weight:800}h3{font-size:18px}
 p{max-width:66ch;margin:.8em 0}section>p,header>p{margin-inline:auto}section>p,header>p{width:100%;max-width:1160px;padding-right:max(0px,calc(100% - 66ch))}
-nav{scrollbar-width:none;display:flex;gap:4px 22px;align-items:center;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);white-space:nowrap}nav b{flex:none;font-size:20px;font-weight:800;margin-right:8px}nav a{color:inherit;text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{text-decoration:underline}.scroll{overflow-x:auto}.scroll a{flex:none}@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav{scrollbar-width:none;display:flex;gap:4px 22px;align-items:center;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);white-space:nowrap}nav b{flex:none;font-size:20px;font-weight:800;margin-right:8px}nav a{color:inherit;text-decoration:none;font-size:15px;padding:12px 0}.scroll{overflow-x:auto}.scroll a{flex:none}nav{position:sticky;top:0;z-index:5}nav a{opacity:.72;border-bottom:3px solid transparent;border-top:3px solid transparent}nav a:hover,nav a[aria-current]{opacity:1}nav a[aria-current]{border-bottom-color:currentColor;font-weight:600}nav a.home{font-size:20px;font-weight:800;margin-right:8px;padding:8px 0;opacity:1}nav a:focus-visible{outline-color:var(--bg);outline-offset:-3px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .early{background:var(--earlybg)}.late{background:var(--latebg)}.cause{background:var(--causebg)}
 .by{color:var(--soft);margin-bottom:0}.by span{display:inline-block}.by b{color:var(--ink);font-weight:600}.by sup{line-height:0;font-size:.7em}h1{font-size:clamp(52px,8vw,88px);line-height:1}header .full{font-size:clamp(20px,2.6vw,28px);font-weight:600;line-height:1.25;margin-top:.35em}header .claim{font-size:clamp(18px,1.9vw,21px);line-height:1.4;margin-top:1.5em}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
@@ -52,8 +52,8 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<nav class="scroll" aria-label="Sections"><b>TAKI</b><a href="#method">Method</a><a href="#agreement">Agreement</a><a href="#cause">Cause</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#deletion">Deletion</a><a href="#questions">Questions</a><a href="#use">When to use it</a></nav>
-<header class="early">
+<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#method">Method</a><a href="#agreement">Agreement</a><a href="#cause">Cause</a><a href="#cases">Examples</a><a href="#results">Results</a><a href="#deletion">Deletion</a><a href="#questions">Questions</a><a href="#use">When to use it</a></nav>
+<header class="early" id="top">
 <h1>TAKI</h1>
 <p class="full">Truncated Attribution across independent networK Instances</p>
 <p class="by"><b><span>Shao-Kai Liu<sup>1</sup>,</span> <span>Yuan-Kang Lee<sup>2</sup>,</span> <span>Chih-Chung Hsu<sup>1</sup></span></b><br><span><sup>1</sup>National Yang Ming Chiao Tung University,</span> <span><sup>2</sup>MediaTek Inc.</span></p>
@@ -256,6 +256,11 @@ group('res',T.map(t=>t[0]),i=>{const v=T[i][1],o=M.map((m,j)=>[m,v[j]]).sort((a,
 
 const D=[['TAKI',[.916,.663],[.224,.198]],['TRAK',[.579,.452],[.185,.167]],['MAGIC',[.569,.404],[.175,.139]],['Random',[-.003,.009],[-.007,.003]]];
 group('net',['ResNet-9','ResNet-18, never scored'],i=>{$('up').innerHTML=D.map(d=>row(d[0],d[1][i],1,d[0]==='TAKI'?'t':'',f(d[1][i]))).join('');$('down').innerHTML=D.map(d=>row(d[0],d[2][i],.25,d[0]==='TAKI'?'t':'',f(d[2][i]))).join('')});
+const nav=document.querySelector('nav'),tabs=[...nav.querySelectorAll('a:not(.home)')],parts=tabs.map(a=>$(a.hash.slice(1)).closest('section,footer'));let cur=-1;
+const spy=()=>{const y=innerHeight*.35,end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;let k=-1;parts.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i});if(end)k=parts.length-1;if(k===cur)return;cur=k;
+ tabs.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const a=tabs[k];nav.scrollTo({left:a?a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2:0,behavior:calm.matches?'auto':'smooth'})};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 let lt=0;$('lam').addEventListener('pointerdown',()=>clearInterval(lt));
 document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{const d=b.dataset,how={behavior:calm.matches?'auto':'smooth'};
  if(d.lam){const z=+d.lam,s=$('lam');clearInterval(lt);if(calm.matches){s.value=z;draw()}else lt=setInterval(()=>{const v=+s.value;if(v===z)return clearInterval(lt);s.value=v+Math.sign(z-v);draw()},170);$('chart').scrollIntoView({...how,block:'nearest'})}
