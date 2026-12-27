@@ -46,8 +46,8 @@ svg{display:block;width:100%;height:320px;overflow:visible;font:14px "Libre Fran
 .stage i.bar{align-self:end;height:var(--h);min-height:2px;background:var(--ink);transform-origin:bottom}.stage i.bar.off{opacity:1;scale:1 0}
 .stage span{transition:opacity .4s;line-height:1.2}.stage .off{opacity:0}.stage .lab{padding-bottom:6px}.stage .sum{position:relative;height:42px;margin-top:14px}.stage .sum i{position:absolute;inset:0;height:42px}.stage .sum i.up{transform:translateY(calc(var(--k)*-40px - 20px));opacity:0}
 #acts{list-style:none;margin:0 0 16px;padding:0}#acts button{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:10px 14px;font-weight:400;font-size:16px;line-height:1.45;color:var(--soft)}#acts b{display:block;font-size:18px;font-weight:800}#acts button[aria-current=step]{background:var(--tint);color:var(--ink)}.ctl{display:flex;gap:8px;margin-top:20px}#play,#aplay{min-width:104px}#aplay{margin-top:14px}.read{font-weight:600;margin-top:14px}
-.heat{display:grid;grid-template-columns:minmax(84px,190px) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:24px;font-size:15px}.heat .strip{gap:2px;touch-action:pan-y}.heat .strip i.on{outline:3px solid var(--ink);outline-offset:-1px}.heat .strip i{height:40px;background:color-mix(in srgb,var(--dark) calc(var(--v)*1%),var(--grid) calc(100% - var(--v)*1%))}
-#up,#down{margin-top:12px}.row{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}.row div{height:24px;position:relative}.row div i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 3px 3px 0;transition:width .3s}.row.t{font-weight:800}.row.t div i{background:var(--late)}.row.p div i{background:var(--dark)}.row.f div i{background:var(--pale)}.row div u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.heat{display:grid;grid-template-columns:minmax(84px,190px) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:24px;font-size:15px}.heat .strip{gap:2px;touch-action:pan-y}.heat .strip i.on{outline:3px solid var(--ink);outline-offset:-1px}.heat .strip i:nth-child(-n+12){--k:var(--early)}.heat .strip i{height:40px;background:color-mix(in srgb,var(--k,var(--late)) calc(var(--v)*1%),var(--grid) calc(100% - var(--v)*1%))}
+#up,#down{margin-top:12px}.row{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) 58px;gap:12px;align-items:center;padding:5px 0;font-variant-numeric:tabular-nums}.row div{height:24px;position:relative}.row div i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 3px 3px 0;transition:width .3s}.row.t{font-weight:800}.row.t div i{background:var(--late)}.row.p div i{background:var(--late)}.row.f div i{background:color-mix(in srgb,var(--late) 35%,var(--bg))}.row div u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
 .verdict{font-size:24px;font-weight:800;line-height:1.2}
 .case{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr);gap:clamp(16px,4vw,48px);margin-top:24px;align-items:start}
 img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:3px}
@@ -109,7 +109,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <p class="note">Arrows at right angles share nothing. The angle shows the measured agreement of two runs, the mean cosine of their scores, and this number also estimates the share that all runs have in common.</p>
 <h3 style="margin-top:44px">Epoch by epoch, in all five settings</h3>
 <div class="heat" id="heat"></div><p id="hv" class="read" aria-live="polite">Touch or point at a square to read its value.</p>
-<p class="note">The stronger the shade, the more the two runs agree. Cosine between their scores for one epoch, epoch 1 on the left and epoch 20 on the right. Highest value: .46.</p>
+<p class="note">The stronger the shade, the more the two runs agree. Orange: epochs 1 to 12; blue: epochs 13 to 20. Cosine between their scores for one epoch, epoch 1 on the left and epoch 20 on the right. Highest value: .46.</p>
 </section>
 
 <section class="late">
@@ -207,7 +207,7 @@ const A=[['Trace two pilot runs','Two first runs, the pilots, are traced backwar
 ['Average','Averaging shrinks what belongs to a single run. The average ranks the training images.',0]];
 const E=[...Array(20).keys()],late=e=>e>11,cell=(r,e)=>`<i id="c${r}-${e}"></i>`;
 $('stage').innerHTML=`<span></span><span class="lab" id="la" style="grid-column:2/14">early: little agreement</span><span class="lab" id="lb" style="grid-column:14/22">late: more</span>`
- +`<span id="lc">agree</span>`+E.map(e=>`<i class="bar" id="b${e}" style="--h:${Math.max(0,C0[e])/.2153*56}px"></i>`).join('')
+ +`<span id="lc">agree</span>`+E.map((e,i)=>`<i class="bar" id="b${e}" style="background:var(--${i<12?'early':'late'});--h:${Math.max(0,C0[e])/.2153*56}px"></i>`).join('')
  +[0,1,2,3].map(r=>`<span id="n${r}">run ${r+1}</span>`+E.map(e=>cell(r,e)).join('')).join('')
  +`<span id="ls" style="margin-top:14px">average</span>`+E.map(e=>`<div class="sum">${late(e)?[3,2,1,0].map(r=>`<i class="b" id="s${r}-${e}" style="--k:${4-r}"></i>`).join(''):''}</div>`).join('');
 $('acts').innerHTML=A.map((a,i)=>`<li><button type="button" id="act-${i}"><b>${a[0]}</b>${a[1]}</button></li>`).join('');
