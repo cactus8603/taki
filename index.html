@@ -56,6 +56,7 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 .note{font-size:14.5px;color:var(--soft)}
 @media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa p{padding-right:6px}.keys{grid-template-columns:minmax(0,1fr)}.keys>div{display:grid;grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:96px minmax(0,1fr);gap:12px 16px}.story>div{display:contents}#srows{grid-column:1/-1}#say{min-height:0;margin:0;font-size:16px}#srows .r{grid-template-columns:minmax(0,1fr);gap:4px}.steps3{grid-template-columns:repeat(4,minmax(0,1fr))!important}.ov>div{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#lplay,#aplay,#play,#splay{min-width:86px}
 </style></head><body>
 
 <nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a></nav>
@@ -83,12 +84,13 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 <div class="two">
 <div><svg id="chart" role="img" aria-label="Accuracy on the traced seed and on new seeds as early epochs are added back"></svg></div>
 <div>
-<div class="big" aria-live="polite"><div style="color:var(--own)" id="ownbox"><b id="ownv"></b><span>same seed</span></div><div style="color:var(--new)"><b id="newv"></b><span>new seeds</span></div></div>
+<div class="big" id="nums"><div style="color:var(--own)" id="ownbox"><b id="ownv"></b><span>same seed</span></div><div style="color:var(--new)"><b id="newv"></b><span>new seeds</span></div></div>
 <div class="strip" id="epochs" aria-hidden="true"></div>
 <div class="ends"><span id="el"></span><span id="ll"></span></div>
 <label for="lam">Drag to add the early epochs back</label>
 <input type="range" id="lam" min="0" max="5" step="1" value="0">
 <div class="ends"><span>last epochs only</span><span>whole run</span></div>
+<button type="button" id="lplay">Play</button>
 </div></div>
 <p class="note">CIFAR-10/ResNet-9, one traced run. The last epochs also win on new seeds in the four other settings of the paper. The measure is the linear datamodeling score (LDS): how well the predicted order of loss changes matches the measured one; 1 is the same order.</p>
 
@@ -141,7 +143,7 @@ const f=v=>(v<0?'−':'')+Math.abs(v).toFixed(3).replace(/^0/,'');
 const L=[0,.1,.25,.5,.75,1],S=[
 {n:'CIFAR-10 / ResNet-9',d:8,o:[.5625,.7059,.8447,.9262,.9307,.9172],w:[.3744,.3704,.3463,.2889,.2433,.2093]}];
 const group=(id,names,on)=>{const g=$(id);g.innerHTML=names.map((n,i)=>`<button type="button" id="${id}-${i}" aria-pressed="${!i}">${n}</button>`).join('');
- [...g.children].forEach((b,i)=>b.addEventListener('click',()=>{[...g.children].forEach(c=>c.setAttribute('aria-pressed',c===b));on(i)}));on(0)};
+ const bs=[...g.children];bs.forEach((b,i)=>b.addEventListener('click',()=>{bs.forEach(c=>c.setAttribute('aria-pressed',c===b));on(i)}));on(0)};
 let si=0;
 const draw=()=>{const s=S[si],k=+$('lam').value,W=$('chart').clientWidth,H=$('chart').clientHeight,l=34,r=12,t=14,b=44,x=v=>l+v*(W-l-r),y=v=>H-b-v*(H-b-t);
  const line=(a,c,name,up)=>a?`<polyline points="${a.map((v,i)=>x(L[i])+','+y(v)).join(' ')}" fill="none" stroke="var(--${c})" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${x(L[k])}" cy="${y(a[k])}" r="8" fill="var(--${c})" stroke="var(--bg)" stroke-width="2"/><text x="${x(.62)}" y="${y(a[3])+(up?(name==='same seed'?30:-16):26)}" text-anchor="middle" style="fill:var(--${c});font-weight:800;font-size:16px">${name}</text>`:'';
@@ -169,7 +171,7 @@ $('stage').innerHTML=`<span></span><span class="lab" id="la" style="grid-column:
  +[0,1,2,3].map(r=>`<span id="n${r}">run ${r+1}</span>`+E.map(e=>cell(r,e)).join('')).join('')
  +`<span id="ls" style="margin-top:14px">average</span>`+E.map(e=>`<div class="sum">${late(e)?[3,2,1,0].map(r=>`<i class="b" id="s${r}-${e}" style="--k:${4-r}"></i>`).join(''):''}</div>`).join('');
 $('acts').innerHTML=A.map((a,i)=>`<li><button type="button" id="act-${i}"><b>${a[0]}</b>${a[1]}</button></li>`).join('');
-let act=4,timer=0,seen=false;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let act=4,P={};const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const put=(id,c,w)=>{const n=$(id);n.className=c;n.style.setProperty('--w',(w||0)+'s')};
 const scene=a=>{act=a;
  for(const e of E){const back=(19-e)*.09;
@@ -179,16 +181,11 @@ const scene=a=>{act=a;
   if(late(e))for(const r of[0,1,2,3])put(`s${r}-${e}`,'b'+(a<4?' up':''),a===4?r*.18:0)}
  for(const i of['la','lb'])$(i).className='lab'+(a<1?' off':'');$('lc').className=a<1?'off':'';$('ls').className=a<4?'off':'';for(const r of[2,3])$('n'+r).className=a<3?'off':'';
  A.forEach((_,i)=>i===a?$('act-'+i).setAttribute('aria-current','step'):$('act-'+i).removeAttribute('aria-current'))};
-const stop=()=>{clearTimeout(timer);timer=0;$('play').textContent=act===4?'Replay':'Play'};
-const go=a=>{scene(a);if(a===4)return stop();timer=setTimeout(()=>go(a+1),A[a][2])};
-const start=()=>{clearTimeout(timer);$('play').textContent='Pause';if(act===4){scene(-1);timer=setTimeout(()=>go(0),500)}else timer=setTimeout(()=>go(act+1),300)};
-scene(4);stop();
-$('play').addEventListener('click',()=>timer?stop():start());
-A.forEach((_,i)=>$('act-'+i).addEventListener('click',()=>{seen=true;scene(i);stop()}));
-for(const[i,k]of[['prev',-1],['next',1]])$(i).addEventListener('click',()=>{seen=true;scene(Math.max(0,Math.min(4,(act<0?0:act)+k)));stop()});
-if(!calm.matches){const io=new IntersectionObserver(v=>{if(v[0].isIntersecting&&!seen){seen=true;io.disconnect();start()}},{threshold:.6});io.observe($('stage'))}
+scene(4);
+A.forEach((_,i)=>$('act-'+i).addEventListener('click',()=>{scene(i);P.film.hold()}));
+for(const[i,k]of[['prev',-1],['next',1]])$(i).addEventListener('click',()=>{scene(Math.max(0,Math.min(4,(act<0?0:act)+k)));P.film.hold()});
 const RD=[['CIFAR-10 / ResNet-9',8,[.2150,.2431,.2672,.2892,.3031,.3119,.3169,.3157,.3097,.3014,.2939,.2805,.2605,.2351,.1989,.1662,.1435,.1256,.1127,.1050]]];
-let ai=0,at=0;
+let ai=0;
 const arrow=()=>{const[,pick,v]=RD[ai],d=+$('dep').value,c=v[d-1],W=$('arrows').clientWidth,H=$('arrows').clientHeight,R=Math.min(W-96,H-62),x0=(W-R)/2-10,y0=H-34,t=Math.acos(c),x=x0+R*c,y=y0-R*Math.sin(t);
  const ln=(a,b,k)=>{const q=Math.atan2(b-y0,a-x0),e=s=>`${a-15*Math.cos(q+s)},${b-15*Math.sin(q+s)}`;return`<line x1="${x0}" y1="${y0}" x2="${a-10*Math.cos(q)}" y2="${b-10*Math.sin(q)}" stroke="${k}" stroke-width="5"/><polygon points="${a},${b} ${e(.45)} ${e(-.45)}" fill="${k}"/>`};
  $('arrows').innerHTML=`<path d="M${x0} ${y0-R} A${R} ${R} 0 0 1 ${x0+R} ${y0}" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y0}" stroke="var(--ink)" stroke-dasharray="4 4" stroke-opacity=".6"/>`
@@ -197,10 +194,8 @@ const arrow=()=>{const[,pick,v]=RD[ai],d=+$('dep').value,c=v[d-1],W=$('arrows').
  $('aep').innerHTML=Array.from({length:20},(_,i)=>`<i style="background:var(--${i<20-d?'skip':i<20-pick?'early':'late'})"></i>`).join('');
  $('ael').textContent=d===20?'all 20 epochs traced':`last ${d} epoch${d>1?'s':''} traced`;$('all').textContent=`TAKI keeps the last ${pick}`;const pc=Math.round(c*100);$('ash').firstChild.style.width=c*100+'%';$('as1').textContent=`common to both runs ${pc}%`;$('as2').textContent=`one run only ${100-pc}%`;$('dep').setAttribute('aria-valuetext',`last ${d} epochs, agreement ${f(c)}`);
  $('av').textContent=d===pick?`Last ${pick} epochs: ${pc}% of the score is common to both runs`:d===20?`Whole run: ${pc}% is common`:d>pick?(c<v[pick-1]?'Further back, the scores drift apart':'One epoch further, agreement is about the same'):'A shorter trace than TAKI picks'};
-const ahalt=()=>{clearInterval(at);at=0;$('aplay').textContent='Play'};
 arrow();
-$('dep').addEventListener('input',()=>{ahalt();arrow()});
-$('aplay').addEventListener('click',()=>{if(at)return ahalt();if(+$('dep').value===20){$('dep').value=RD[ai][1];arrow()}$('aplay').textContent='Pause';at=setInterval(()=>{$('dep').value=+$('dep').value+1;arrow();if(+$('dep').value===20)ahalt()},420)});
+$('dep').addEventListener('input',()=>{P.dep.hold();arrow()});
 const ao=new ResizeObserver(arrow);ao.observe($('arrows'));
 
 const row=(n,v,max,c,txt,mark)=>`<div class="row ${c}"><span>${n}</span><div><i style="width:${Math.max(0,v)/max*100}%"></i>${mark?`<u style="left:${mark/max*100}%"></u>`:''}</div><span>${txt}</span></div>`;
@@ -213,13 +208,12 @@ const TV='t26053-brightened',Q=[
 const SAY=['Which training images would hurt this prediction the most, if we trained again?','MAGIC traces the effect of each training image through whole training runs. Of 50,000 images, it blames a television most.','TAKI traces only the last epochs, the final passes over the data. The television is gone; most of what remains looks like the rose.'];
 $('sq').innerHTML=`<img src="${IMG.q4009}" alt="Test image of a rose"><figcaption>test image</figcaption>`;
 $('srows').innerHTML=['MAGIC','TAKI'].map((m,j)=>`<div class="r" id="sr${j}"><h3>${m}<small>${['earlier exact method, two whole runs','last 5 epochs of seven runs'][j]}</small></h3><div class="imgs">${Q[0].b[j].map(([a,c],n)=>`<figure style="--n:${n}" class="${a===TV?'tv':''}"><div class="slot"><img src="${IMG[a]}" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('')}</div></div>`).join('');
-let st=0;const tell=k=>{$('say').textContent=SAY[k];for(const j of[0,1])$('sr'+j).classList.toggle('no',k<=j)};
+const tell=k=>{$('say').textContent=SAY[k];for(const j of[0,1])$('sr'+j).classList.toggle('no',k<=j)};
 group('tell',['Question','MAGIC','TAKI'],k=>tell(k));
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,mark=k=>{[...$('tell').children].forEach((b,i)=>i<3&&b.setAttribute('aria-pressed',i===k));tell(k)};
-const tstop=()=>{clearTimeout(st);st=0;$('tplay').textContent='Play'},tgo=k=>{mark(k);if(k===2)return tstop();st=setTimeout(()=>tgo(k+1),[2200,3600][k])};
+const mark=k=>{[...$('tell').children].forEach((b,i)=>i<3&&b.setAttribute('aria-pressed',i===k));tell(k)};
 $('tell').insertAdjacentHTML('beforeend','<button type="button" id="tplay">Play</button>');
-$('tell').addEventListener('click',e=>{if(e.target.id!=='tplay')return tstop();if(st)return tstop();$('tplay').textContent='Pause';tgo(0)});
-mark(2);if(!still){const so=new IntersectionObserver(v=>{if(v[0].isIntersecting){so.disconnect();if(!st){$('tplay').textContent='Pause';tgo(0)}}},{threshold:.5});so.observe($('srows'))}
+$('tell').addEventListener('click',e=>{if(e.target.id!=='tplay')P.tell.hold()});
+mark(2);
 const M=['TAKI','MAGIC','TRAK','ASTRA-IF','LoGra','EK-FAC','SOURCE','TracInCP','RepSim'],T=[
 ['CIFAR-10 / ResNet-9',[.531,.379,.345,.295,.267,.226,.138,.022,.012]],['CIFAR-10 / ResNet-18',[.195,.029,.126,.104,.111,.097,.080,.040,-.003]],['CIFAR-100 / ResNet-9',[.666,.589,.489,.499,.375,.459,.263,.044,.032]],['TinyStories',[.525,.275,.247,.167,.185,.257,.241,.073,.050]],['AG News',[.657,.629,.655,.279,.325,.167,.169,.024,.020]]];
 $('ov').innerHTML=T.map(([n,v])=>{const k=v.indexOf(Math.max(...v.slice(1)));return`<div><b>${n}</b><div><div class="b t"><i style="width:${v[0]/.7*72}%"></i>TAKI ${f(v[0])}</div><div class="b"><i style="width:${v[k]/.7*72}%"></i>${M[k]} ${f(v[k])}</div></div></div>`}).join('');
@@ -228,10 +222,27 @@ const spy=()=>{const y=innerHeight*.35,end=scrollY+innerHeight>=document.documen
  tabs.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
  const a=tabs[k];nav.scrollTo({left:a?a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2:0,behavior:calm.matches?'auto':'smooth'})};
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
-let lt=0;$('lam').addEventListener('pointerdown',()=>clearInterval(lt));
+const steady=()=>{const fit=(id,n,set)=>{const e=$(id);e.style.minHeight='';let m=0;for(let i=0;i<n;i++){set(i);m=Math.max(m,Math.ceil(e.getBoundingClientRect().height))}e.style.minHeight=m+'px'};
+ const s0=$('say').textContent;fit('say',3,i=>$('say').textContent=SAY[i]);$('say').textContent=s0;
+ const d0=$('dep').value;fit('av',20,i=>{$('dep').value=i+1;arrow()});$('dep').value=d0;arrow();
+ const v0=$('verdict').textContent,w0=$('why').textContent;fit('verdict',2,i=>$('verdict').textContent=R[i][3]);fit('why',2,i=>$('why').textContent=R[i][4]);$('verdict').textContent=v0;$('why').textContent=w0};
+steady();document.fonts&&document.fonts.ready.then(steady);let sw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==sw){sw=innerWidth;steady()}});
+const loop=(box,btn,live,step)=>{let t=0,held=calm.matches,vis=false;const B=$(btn),run=()=>{t=setTimeout(run,step())},
+ upd=()=>{const on=vis&&!held&&!document.hidden;if(on&&!t)run();if(!on){clearTimeout(t);t=0}B.textContent=held?'Play':'Pause';live.forEach(i=>$(i).setAttribute('aria-live',held?'polite':'off'))};
+ new IntersectionObserver(v=>{vis=v[v.length-1].isIntersecting;upd()},{threshold:.35}).observe($(box));document.addEventListener('visibilitychange',upd);
+ B.addEventListener('click',()=>{held=!held;upd()});upd();return{hold(){held=true;upd()},play(){held=false;upd()}}};
+let tk=2,ld=1,sk=1,auto=false;
+P.tell=loop('srows','tplay',['say'],()=>{tk=(tk+1)%3;mark(tk);return[2600,4200,5500][tk]});
+P.lam=loop('chart','lplay',['nums'],()=>{const s=$('lam');if(+s.value===5)ld=-1;if(+s.value===0)ld=1;s.value=+s.value+ld;draw();return+s.value===5?3000:+s.value===0?2600:ld>0?650:250});
+P.dep=loop('arrows','aplay',['av'],()=>{const s=$('dep'),v=+s.value;s.value=v===20?RD[ai][1]:v+1;arrow();return v===20?2400:v===19?3000:420});
+P.film=loop('stage','play',[],()=>{const a=act===4?-1:act+1;scene(a);return a<0?500:a===4?5000:A[a][2]});
+$('share').insertAdjacentHTML('beforeend','<button type="button" id="splay">Pause</button>');
+P.share=loop('ratio','splay',['verdict'],()=>{sk=1-sk;auto=true;$('share-'+sk).click();auto=false;return 4800});
+$('share').addEventListener('click',e=>{if(!auto&&e.target.id!=='splay'){P.share.hold();sk=e.target.id==='share-1'?1:0}});
+let lt=0;$('lam').addEventListener('pointerdown',()=>clearInterval(lt));$('lam').addEventListener('input',()=>P.lam.hold());
 document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',ev=>{ev.preventDefault();const d=b.dataset,how={behavior:calm.matches?'auto':'smooth'};
- if(d.lam){const z=+d.lam,s=$('lam');clearInterval(lt);if(calm.matches){s.value=z;draw()}else lt=setInterval(()=>{const v=+s.value;if(v===z)return clearInterval(lt);s.value=v+Math.sign(z-v);draw()},170);$('chart').scrollIntoView({...how,block:'nearest'})}
+ if(d.lam){const z=+d.lam,s=$('lam');clearInterval(lt);P.lam.hold();if(calm.matches){s.value=z;draw()}else lt=setInterval(()=>{const v=+s.value;if(v===z)return clearInterval(lt);s.value=v+Math.sign(z-v);draw()},170);$('chart').scrollIntoView({...how,block:'nearest'})}
  if(d.hit)$(d.hit).click();if(d.to)$(d.to).scrollIntoView(how);
- if(d.arrow){$('dep').value=20;if(!at)$('aplay').click();$('arrows').scrollIntoView({...how,block:'nearest'})}}));
+ if(d.arrow){$('dep').value=RD[ai][1];arrow();P.dep.play();$('arrows').scrollIntoView({...how,block:'nearest'})}}));
 }</script>
 </body></html>
