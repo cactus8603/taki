@@ -57,10 +57,9 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 @media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}#query{width:130px}figcaption{font-size:13px}.row{grid-template-columns:96px minmax(0,1fr) 54px}.two,.steps{grid-template-columns:minmax(0,1fr)}.rows{min-height:0}svg{height:230px}#arrows{height:250px}.two{gap:14px}.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}#q{grid-template-columns:repeat(3,minmax(0,1fr))}.pick button{padding:8px 6px;font-size:14px}#acts{margin:0;min-height:128px}#acts li:not(:has([aria-current])){display:none}.qa p{padding-right:6px}.keys{grid-template-columns:minmax(0,1fr)}.keys>div{display:grid;grid-template-columns:minmax(0,1fr)}.story{grid-template-columns:96px minmax(0,1fr);gap:12px 16px}.story>div{display:contents}#srows{grid-column:1/-1}#say{min-height:0;margin:0;font-size:16px}#srows .r{grid-template-columns:minmax(0,1fr);gap:4px}.steps3{grid-template-columns:repeat(4,minmax(0,1fr))!important}.ov>div{grid-template-columns:minmax(0,1fr)}.ctl button{flex:1}#aplay{width:100%}h2{font-size:27px}.big b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #lplay,#aplay,#play,#splay{min-width:86px}
-.idea{font-size:clamp(22px,3.1vw,34px);line-height:1.3;font-weight:600;max-width:27em;margin:.6em 0 .7em;text-wrap:pretty}
 </style></head><body>
 
-<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a><a href="#takeaway">Take away</a></nav>
+<nav class="scroll" aria-label="Sections"><a class="home" href="#top">TAKI</a><a href="#seeds">Finding</a><a href="#agreement">Why</a><a href="#method">Method</a><a href="#cause">Test</a><a href="#results">Results</a></nav>
 <header class="early" id="top">
 <h1>TAKI</h1>
 <p class="full">Truncated Attribution across independent networK Instances</p>
@@ -130,15 +129,8 @@ figure{margin:0}figcaption{font-size:14px;text-align:center;margin-top:4px}
 
 <section>
 <h2 id="results">At equal compute, TAKI leads in four of five settings</h2>
-<p>How well each method predicts new runs (LDS), TAKI against the strongest of eight baselines. On AG News the two do not differ significantly.</p>
+<p>How well each method predicts new runs (LDS), TAKI against the strongest of eight baselines. On AG News the two do not differ significantly. All five settings are trained from scratch.</p>
 <div class="ov" id="ov"></div>
-</section>
-
-<section class="late">
-<h2 id="takeaway">What to take away</h2>
-<p class="idea">Scores that are exact for one training run can still mislead about the next. Before you act on them, ask whether a second run agrees.</p>
-<p>On CIFAR-10/ResNet-9, the same exact scores reach .917 on their own run and .209 on new ones. In our tests, two runs were enough to see which part to keep.</p>
-<p class="note">We tested this only for data attribution, in five settings trained from scratch. When runs shared their early training, the full trace was better.</p>
 </section>
 
 <footer style="border-top:1px solid var(--line)">
